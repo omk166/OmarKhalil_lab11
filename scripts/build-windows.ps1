@@ -14,7 +14,7 @@ if ($p.ExitCode -notin 0,3010) { throw "MSI install failed: $($p.ExitCode)" }
 $app = Join-Path $env:LOCALAPPDATA 'HelloWorld_Omar_Khalil\helloworld.exe'
 $output = & $app
 if ($output -ne 'Hello, World from Omar_Khalil!') { throw 'Installed executable output is incorrect' }
-$entry = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
+$entry = Get-ItemProperty -Path @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') -ErrorAction SilentlyContinue |
     Where-Object DisplayName -eq 'Hello World - Omar Khalil'
 if (-not $entry) { throw 'Installed application is missing from uninstall registry' }
 @("WiX 4.0.6 built $msi", "msiexec installation exit code: $($p.ExitCode)", "Installed application: $app", $output,
