@@ -42,7 +42,7 @@ Capture those on your own Windows installation if your instructor requires that 
 
 A feature is a user-facing grouping of installable functionality. MainFeature
 includes the executable and both documents. Components are the installer's tracking,
-repair and removal units; each file here has its own component and key path.
+repair and removal units; each file here has its own component with a per-user registry key path.
 Directories describe the target filesystem layout. LocalAppDataFolder contains
 HelloWorld_Omar_Khalil for a per-user installation. Embedded cabinet media carries
 the payload, while the MSI database stores file, component, feature and product
