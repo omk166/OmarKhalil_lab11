@@ -1,0 +1,3 @@
+1dca5c061408841b61e5942d40828c251d7d84e164a3ce3aecd013be709de569  dist/helloworld_Omar_Khalil.msi
+8037f0bce541dfca89c0c795210b8bf82a508e684c8687a0434ec6a5e96c287a  dist/helloworld_Omar_Khalil.deb
+8d36b851322c0b6836d3a2623bfed9e951ffa2635c807d0546d5c5ba7178c070  dist/source.zip

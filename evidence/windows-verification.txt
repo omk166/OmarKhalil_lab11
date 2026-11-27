@@ -1,0 +1,13 @@
+WiX 4.0.6 built D:\a\OmarKhalil_lab11\OmarKhalil_lab11\dist\helloworld_Omar_Khalil.msi
+msiexec installation exit code: 0
+Installed application: C:\Users\runneradmin\AppData\Local\HelloWorld_Omar_Khalil\helloworld.exe
+Hello, World from Omar_Khalil!
+
+
+DisplayName    : Hello World - Omar Khalil
+DisplayVersion : 1.0.0
+Publisher      : Omar Khalil
+
+
+
+

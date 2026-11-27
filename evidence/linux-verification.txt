@@ -1,0 +1,45 @@
++ mkdir -p build/linux dist evidence
++ gcc -Wall -Wextra -Werror -O2 -o build/linux/helloworld src/linux/helloworld.c
++ root=build/debian
++ mkdir -p build/debian/DEBIAN build/debian/usr/local/bin build/debian/usr/share/doc/helloworld-omar-khalil
++ install -m 755 build/linux/helloworld build/debian/usr/local/bin/helloworld
++ install -m 644 README.md docs/user_guide.txt build/debian/usr/share/doc/helloworld-omar-khalil/
++ install -m 644 packaging/control build/debian/DEBIAN/control
++ dpkg-deb --root-owner-group --build build/debian dist/helloworld_Omar_Khalil.deb
+dpkg-deb: building package 'helloworld-omar-khalil' in 'dist/helloworld_Omar_Khalil.deb'.
++ dpkg-deb --info dist/helloworld_Omar_Khalil.deb
+ new Debian package, version 2.0.
+ size 4462 bytes: control archive=315 bytes.
+     279 bytes,     9 lines      control              
+ Package: helloworld-omar-khalil
+ Version: 1.0
+ Section: utils
+ Priority: optional
+ Architecture: amd64
+ Maintainer: Omar Khalil <omk16@mail.aub.edu>
+ Depends: libc6 (>= 2.34)
+ Description: A simple Hello World application by Omar Khalil
+  Prints a personalized greeting to the terminal.
++ dpkg-deb --contents dist/helloworld_Omar_Khalil.deb
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/local/
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/local/bin/
+-rwxr-xr-x root/root     15968 2026-11-27 12:26 ./usr/local/bin/helloworld
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/share/
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-11-27 12:26 ./usr/share/doc/helloworld-omar-khalil/
+-rw-r--r-- root/root      2878 2026-11-27 12:26 ./usr/share/doc/helloworld-omar-khalil/README.md
+-rw-r--r-- root/root       513 2026-11-27 12:26 ./usr/share/doc/helloworld-omar-khalil/user_guide.txt
++ sudo dpkg -i dist/helloworld_Omar_Khalil.deb
+Selecting previously unselected package helloworld-omar-khalil.
+(Reading database ... 265161 files and directories currently installed.)
+Preparing to unpack .../helloworld_Omar_Khalil.deb ...
+Unpacking helloworld-omar-khalil (1.0) ...
+Setting up helloworld-omar-khalil (1.0) ...
++ dpkg-query -W '-f=${Package} ${Version} ${Status}\n' helloworld-omar-khalil
+helloworld-omar-khalil 1.0 install ok installed
+++ helloworld
++ test 'Hello, World from Omar_Khalil!' = 'Hello, World from Omar_Khalil!'
++ helloworld
+Hello, World from Omar_Khalil!
