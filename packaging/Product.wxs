@@ -6,9 +6,19 @@
     <MediaTemplate EmbedCab="yes" />
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="INSTALLFOLDER" Name="HelloWorld_Omar_Khalil">
-        <Component Id="Application"><File Id="HelloExe" Source="build/windows/helloworld.exe" KeyPath="yes" /></Component>
-        <Component Id="Readme"><File Source="README.md" KeyPath="yes" /></Component>
-        <Component Id="Guide"><File Source="docs/user_guide.txt" KeyPath="yes" /></Component>
+        <Component Id="Application">
+          <File Id="HelloExe" Source="build/windows/helloworld.exe" />
+          <RegistryValue Root="HKCU" Key="Software\OmarKhalil\HelloWorld" Name="Application" Type="integer" Value="1" KeyPath="yes" />
+          <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        </Component>
+        <Component Id="Readme">
+          <File Source="README.md" />
+          <RegistryValue Root="HKCU" Key="Software\OmarKhalil\HelloWorld" Name="Readme" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+        <Component Id="Guide">
+          <File Source="docs/user_guide.txt" />
+          <RegistryValue Root="HKCU" Key="Software\OmarKhalil\HelloWorld" Name="Guide" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
       </Directory>
     </StandardDirectory>
     <Feature Id="MainFeature" Title="Hello World" Level="1">
