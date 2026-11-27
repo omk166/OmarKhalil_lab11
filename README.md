@@ -32,11 +32,13 @@ See the Actions run for the complete build output.
 - `dist/helloworld_Omar_Khalil.deb`
 - `dist/source.zip`
 - `packaging/control` and `packaging/Product.wxs`
-- `evidence/`: installation logs and images of actual verification transcripts
+- `evidence/`: installation logs, verification transcripts and real Windows screenshots
 
-Transcript images are generated from actual runner output; they are not desktop
-screenshots. The lab also asks for Windows installer/Installed Apps screenshots.
-Capture those on your own Windows installation if your instructor requires that UI.
+Real screenshots captured on Windows are included as `windows-install-real.png`,
+`windows-installed-real.png` and `windows-running-real.png`. They show the MSI
+configuration window, the Programs and Features entry with version 1.0.0, and
+the installed application's console output. The separate verification transcript
+images are generated from actual GitHub Actions runner output.
 
 ## MSI discussion
 
