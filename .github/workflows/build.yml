@@ -1,0 +1,76 @@
+name: Build and verify Lab 11 packages
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'packaging/**'
+      - 'scripts/**'
+      - 'docs/**'
+      - 'README.md'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile, package, install and verify MSI
+        shell: powershell
+        run: ./scripts/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-package
+          path: |
+            dist/*.msi
+            evidence/*
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile, package, install and verify DEB
+        shell: bash
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          bash scripts/build-linux.sh 2>&1 | tee evidence/linux-verification.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: |
+            dist/*.deb
+            evidence/*
+  deliver:
+    needs: [windows, linux]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-package'
+          merge-multiple: true
+      - name: Create source archive and evidence images
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/render-evidence.py
+          zip -r dist/source.zip src packaging scripts docs README.md .github/workflows/build.yml
+          sha256sum dist/*.msi dist/*.deb dist/source.zip > evidence/SHA256SUMS.txt
+      - name: Save verified deliverables in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist evidence
+          git diff --cached --quiet || git commit -m "Add built MSI, DEB, source archive and real verification evidence"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Omar-Khalil-Lab11-submission
+          path: |
+            dist/
+            evidence/
+            packaging/
+            submission.txt

@@ -1,0 +1,9 @@
+Package: helloworld-omar-khalil
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Omar Khalil <omk16@mail.aub.edu>
+Depends: libc6 (>= 2.34)
+Description: A simple Hello World application by Omar Khalil
+ Prints a personalized greeting to the terminal.

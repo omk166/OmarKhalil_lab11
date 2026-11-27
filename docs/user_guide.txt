@@ -1,0 +1,15 @@
+Hello World - Omar Khalil
+Version 1.0
+
+Windows: install helloworld_Omar_Khalil.msi by double-clicking it.
+Run "%LOCALAPPDATA%\HelloWorld_Omar_Khalil\helloworld.exe" from Command Prompt.
+The MSI installs for the current user and includes README.md and this guide.
+Uninstall through Windows Settings > Apps > Installed apps.
+
+Debian/Ubuntu amd64:
+sudo dpkg -i helloworld_Omar_Khalil.deb
+helloworld
+To uninstall: sudo dpkg -r helloworld-omar-khalil
+
+Expected output on both platforms:
+Hello, World from Omar_Khalil!

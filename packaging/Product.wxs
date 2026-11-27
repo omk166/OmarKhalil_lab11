@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Hello World - Omar Khalil" Manufacturer="Omar Khalil" Version="1.0.0"
+           UpgradeCode="E25D2ABC-2083-48DD-A863-282695D9EA17" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="HelloWorld_Omar_Khalil">
+        <Component Id="Application"><File Id="HelloExe" Source="build/windows/helloworld.exe" KeyPath="yes" /></Component>
+        <Component Id="Readme"><File Source="README.md" KeyPath="yes" /></Component>
+        <Component Id="Guide"><File Source="docs/user_guide.txt" KeyPath="yes" /></Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="MainFeature" Title="Hello World" Level="1">
+      <ComponentRef Id="Application" /><ComponentRef Id="Readme" /><ComponentRef Id="Guide" />
+    </Feature>
+  </Package>
+</Wix>
